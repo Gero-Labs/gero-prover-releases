@@ -1,70 +1,96 @@
-# Windows setup and safety
+# Set up Gero Prover on Windows
 
-The desktop app is in private beta. Use the
-[browser instructions](README.md#check-ownership-in-your-browser) unless
-you already have a trusted test build. There is no public installer yet.
+Use this optional app to check wallet ownership with your CPU or NVIDIA
+GPU. The [browser method](README.md#check-ownership-in-your-browser)
+needs no app, pairing code, or Windows permissions.
 
-> **Warning:** Use only an empty test wallet. If you approve a desktop
-> check, the paired app receives your decrypted master private key over an
-> encrypted connection on this PC. Anyone with that key can spend funds
-> from the wallet. This integration hasn't had an independent audit.
+> **Unsigned beta · Use a new, empty test wallet only.** When you approve
+> a desktop proof, the app receives your decrypted master private key over
+> an encrypted connection on your PC. Anyone with that key can spend funds
+> from every account in the wallet. Never fund this test wallet or use a
+> recovery phrase from another wallet. This integration hasn't had an
+> independent security audit.
 
-## What you'll need
+## Check compatibility first
 
-The Windows beta targets 64-bit Windows on Intel or AMD, .NET Framework 4.8,
-and a compatible GeroWallet Chrome extension with desktop proving enabled.
-It pairs only with the intended extension. A browser with the feature
-turned off can't enable it by installing Gero Prover.
+In the official Chrome extension, open **Settings → Security → Wallet
+ownership proof → Check ownership → Choose method**. Look for **Advanced**
+with **CPU** or **NVIDIA GPU**. If they're missing, installing the app
+won't add them. The app pairs only with the official Chrome extension ID
+`bgpipimickeadkjlklgciifhnalhdjhe`.
 
-- **CPU** needs no graphics add-on.
-- **NVIDIA GPU** also needs the optional CUDA component, an NVIDIA driver,
-  and a compatible card with compute capability 8.0 or later.
-- **Storage** includes about 1.2 GB of public proof files. The desktop app
-  stores a separate copy from the browser. Allow extra space for setup.
+- Use 64-bit Windows on Intel or AMD with .NET Framework 4.8.
+- Allow about 1.2 GB for public proof files, separate from browser storage.
+- CPU support is included. For NVIDIA, you also need a compatible driver
+  and a GPU with compute capability 8.0 or later.
 
-## How to recognize an official download
+## Download the beta
 
-Once a signed build is available, get it only from
-[Gero Labs releases](https://github.com/Gero-Labs/gero-prover-releases/releases).
-The release notes will list the exact filename, verified publisher, and
-SHA-256 checksum. GitHub source archives don't install the app.
+Get the [Windows x64 installer][download] from the [GitHub release][release].
+The file is `Gero-Prover-Setup-0.1.0-beta.1-Windows-x64-CPU-NVIDIA-UNSIGNED.exe`.
+The source archives on GitHub contain documentation only.
 
-Before opening the installer, right-click the file in Windows, open
-**Properties → Digital Signatures**, and check that the signer matches the
-release notes and that Windows reports a valid signature. Stop if the
-signature is missing, invalid, or unexpected. Never bypass a security
-warning or run a command supplied by someone claiming to offer support.
+This build has no Windows publisher signature. If Windows blocks it or
+you have any doubts about its origin, leave security protections on and
+use **Browser**. Never run a script or a command to set up Gero Prover.
 
-## Pair a trusted test build
+<details>
+<summary>Check the file's SHA-256 checksum</summary>
 
-These steps describe the graphical Windows beta. The installer doesn't
-need your recovery phrase, wallet password, or PassKey.
+Use a trusted checksum tool to compare the downloaded file with this value.
 
-1. Choose whether to include NVIDIA support. Select **Install** when
-   you're ready to download the public files. Setup checks each file
-   before registering the app for your Windows account.
-2. Select **Show pairing code**. Keep the private code on this computer.
-3. In GeroWallet, open **Settings → Security → Wallet ownership proof**.
-   Choose **Check ownership → Choose method → Advanced**, then **CPU**
-   or **NVIDIA GPU**.
-4. Select **I have Gero Prover**. Paste the 64-character code into
-   GeroWallet only. Select **Pair app** and allow the browser connection
-   if prompted. Clear your clipboard. Pairing alone doesn't run a proof.
-5. Review the warning and consent only if you trust the app. Choose
-   **Generate proof** and authenticate in GeroWallet.
+```text
+e714946a5a86811c9d8b84a677effffece1c06a8645032de7224effe3a19bdc9
+```
+
+If any character differs, delete the download. A match confirms the file
+matches the published bytes. It can't verify the publisher or prove that
+the app is safe.
+
+</details>
+
+## Install and pair
+
+The installer never needs your recovery phrase, password, or PassKey.
+
+1. Open the setup app. For GPU acceleration, select **Include NVIDIA GPU
+   support**. Leave it unchecked for CPU only.
+2. For CPU, select **Install**. For NVIDIA, review **Licenses**, then
+   choose **Accept and install** if you agree to the runtime terms. Setup
+   downloads and verifies the public files, then registers the app for
+   your Windows account.
+3. In GeroWallet, choose **CPU** or **NVIDIA GPU**, then **I have Gero
+   Prover**.
+4. Return to setup, select **Show pairing code**, and copy the selected
+   code before switching windows. The code hides when you leave setup.
+5. Paste the 64-character code only in GeroWallet on this PC. Select
+   **Pair app** and allow the browser connection if prompted. Clear your
+   clipboard. Pairing alone doesn't start a proof.
+6. Review the warning. If you trust the app, consent to this check,
+   choose **Generate proof**, and authenticate in GeroWallet.
 
 The extension verifies the result locally. Verification can't protect
-against a malicious app that copies your key. Choose **Use browser** if
-you're unsure.
+against a malicious app that copies a key.
 
 ## Troubleshooting and removal
 
 If a download stops, reopen setup and retry. If NVIDIA is unavailable,
-check the driver and CUDA component or choose **CPU**. You can also
-switch to **Browser** without installing anything.
+check your driver and the GPU option or choose **CPU**. You can always
+return to **Use browser**.
 
-To disconnect, choose **Forget pairing** in the wallet. This leaves the
-app and its files on your PC. To remove them, close any running checks,
-reopen the same trusted setup program, and choose **Remove**. Browser
-files are separate. Choose **Remove saved data** under **Browser** to
-delete that copy.
+To disconnect, choose **Forget pairing** in GeroWallet. To remove the app
+and its files, close running checks, reopen the same setup program, and
+choose **Remove**. To delete the browser's separate copy, choose
+**Remove saved data** under **Browser**.
+
+## Third-party components
+
+Use the embedded CUDA runtime only as part of Gero Prover on a compatible
+NVIDIA GPU. The [NVIDIA license and CUDA supplement][cuda] apply. Don't
+extract or redistribute the runtime separately. See **Licenses** in setup
+or the [third-party notices][notices] for the complete texts.
+
+[download]: https://github.com/Gero-Labs/gero-prover-releases/releases/download/v0.1.0-beta.1/Gero-Prover-Setup-0.1.0-beta.1-Windows-x64-CPU-NVIDIA-UNSIGNED.exe
+[release]: https://github.com/Gero-Labs/gero-prover-releases/releases/tag/v0.1.0-beta.1
+[cuda]: https://docs.nvidia.com/cuda/archive/13.4.3/eula/index.html
+[notices]: https://github.com/Gero-Labs/gero-prover-releases/releases/download/v0.1.0-beta.1/THIRD-PARTY-NOTICES.txt

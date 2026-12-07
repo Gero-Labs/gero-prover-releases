@@ -1,13 +1,32 @@
 # Gero Prover downloads
 
-Gero Prover is an optional Windows app for Cardano wallet ownership checks
-in GeroWallet. It can use your CPU or a compatible NVIDIA GPU.
+Gero Prover is an optional Windows app for checking wallet ownership with
+your CPU or NVIDIA GPU. **Browser** is the default in GeroWallet and
+requires no desktop app.
 
-> **No installer is available to the public yet.** The Windows app is in
-> private testing. A signed installer will appear on the
-> [official releases page](https://github.com/Gero-Labs/gero-prover-releases/releases)
-> when it's ready. Don't run scripts or commands, download an unofficial
-> copy, or use a pairing code someone sends you.
+> **Unsigned beta · Use a new, empty test wallet only.** Windows can't
+> verify the publisher. When you approve a desktop proof, the app receives
+> the decrypted master private key and could spend the wallet's funds.
+> Never use an account from a funded wallet or enter your recovery phrase.
+
+## Windows x64
+
+First check **Settings → Security → Wallet ownership proof** in the
+official GeroWallet Chrome extension. If you can't select **Advanced**
+and **CPU** or **NVIDIA GPU**, installing this app won't enable them.
+
+**[Download Gero Prover for Windows x64 (.exe, 17 MB)][download]**
+
+Version 0.1.0 beta 1 · Unsigned · CPU and optional NVIDIA support
+
+[Setup and pairing](windows.md) · [Release notes and checksums][release]
+
+Setup downloads about 1.2 GB of public proof files when you install it.
+If Windows blocks the installer, leave its protections on and use
+**Browser**. You never need a terminal or a script.
+
+[download]: https://github.com/Gero-Labs/gero-prover-releases/releases/download/v0.1.0-beta.1/Gero-Prover-Setup-0.1.0-beta.1-Windows-x64-CPU-NVIDIA-UNSIGNED.exe
+[release]: https://github.com/Gero-Labs/gero-prover-releases/releases/tag/v0.1.0-beta.1
 
 ## Check ownership in your browser
 
