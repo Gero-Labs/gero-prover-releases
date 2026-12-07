@@ -41,7 +41,7 @@ You don't need the desktop app, a pairing code, or your recovery phrase.
    about 1.2 GB of public files. Later, select **Verify saved data**.
 5. Select **Generate proof** and authorize the check with your password
    or PassKey in GeroWallet. Keep the wallet open until you see
-   **Proof verified**.
+   **Proof verified**. Select **Done**.
 
 If you don't see this setting, your version doesn't offer the beta.
 Creating, restoring, or backing up a wallet never requires Gero Prover.
@@ -69,6 +69,20 @@ your funds, or recover a wallet.
 
 [proof]: https://github.com/Anastasia-Labs/proof-tool/blob/b73a225fa0e1f717182709be02c7573edd87bcfa/docs/ownership-proof-system.md
 [quantum]: https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf#page=57
+
+## After verification
+
+Select **Done**. There's nothing to save, share, or submit. The optional
+payment key hash identifies the key GeroWallet checked. You don't need
+to keep a copy of it.
+
+In [Midgard Labs' Reclaim flow][reclaim], each proof is tied to a specific
+payout address. After review, a separate safe wallet signs the claim
+transaction. GeroWallet uses a fresh local challenge for each check.
+Its proof has no payout address and can't authorize a recovery. This
+applies to Browser, CPU, and NVIDIA GPU.
+
+[reclaim]: https://github.com/Anastasia-Labs/proof-tool/blob/b73a225fa0e1f717182709be02c7573edd87bcfa/docs/reclaim-claim-flow.md
 
 ## Who can access your key?
 

@@ -69,6 +69,8 @@ The installer never needs your recovery phrase, password, or PassKey.
    clipboard. Pairing alone doesn't start a proof.
 6. Review the warning. If you trust the app, consent to this check,
    choose **Generate proof**, and authenticate in GeroWallet.
+7. When GeroWallet shows **Proof verified**, select **Done**. There's
+   [nothing to save or submit](README.md#after-verification).
 
 The extension verifies the result locally. Verification can't protect
 against a malicious app that copies a key.
