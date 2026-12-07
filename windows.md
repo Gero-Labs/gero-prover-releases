@@ -3,6 +3,7 @@
 Use this optional app to check wallet ownership with your CPU or NVIDIA
 GPU. The [browser method](README.md#check-ownership-in-your-browser)
 needs no app, pairing code, or Windows permissions.
+Read [why this matters](README.md#why-this-matters) before you install.
 
 > **Unsigned beta · Use a new, empty test wallet only.** When you approve
 > a desktop proof, the app receives your decrypted master private key over

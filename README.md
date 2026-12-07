@@ -2,7 +2,7 @@
 
 Gero Prover is an optional Windows app for checking wallet ownership with
 your CPU or NVIDIA GPU. **Browser** is the default in GeroWallet and
-requires no desktop app.
+requires no desktop app. [Why this matters](#why-this-matters)
 
 > **Unsigned beta · Use a new, empty test wallet only.** Windows can't
 > verify the publisher. When you approve a desktop proof, the app receives
@@ -39,18 +39,38 @@ You don't need the desktop app, a pairing code, or your recovery phrase.
    **Use browser** to return. This starts no download.
 4. Choose **Download public data** when you're ready. The first check needs
    about 1.2 GB of public files. Later, select **Verify saved data**.
-5. Select **Generate proof** and authenticate in GeroWallet. Keep the
-   wallet open until you see **Proof verified**.
+5. Select **Generate proof** and authorize the check with your password
+   or PassKey in GeroWallet. Keep the wallet open until you see
+   **Proof verified**.
 
 If you don't see this setting, your version doesn't offer the beta.
 Creating, restoring, or backing up a wallet never requires Gero Prover.
 
-## What the check means
+## Why this matters
 
-The check verifies that the payment key for this account's first receiving
-address comes from the wallet's master key. No funds move. It doesn't prove
-who originally created the wallet, verify a backup, protect funds, or
-recover a wallet.
+Someone who steals a payment key can sign transactions with it. That key
+alone can't prove the link to your wallet's master key.
+
+GeroWallet checks whether the master key can generate the payment key
+for your selected account's first receiving address. The [zero-knowledge
+proof][proof] lets a verifier check that link without seeing either private
+key. Anyone with the same master key can pass, so a match can't identify
+the original owner or prove that only you have access.
+
+**Could this help with recovery?** If quantum computers ever make
+signatures easy to forge, a future Cardano recovery or migration process
+could check this link. That would require new network rules and
+quantum-resistant cryptography. [This beta's Groth16 proof isn't
+quantum-resistant][quantum].
+
+The check runs locally. It signs no transaction, costs no network fee,
+and publishes nothing on Cardano. It can't verify your backup, protect
+your funds, or recover a wallet.
+
+[proof]: https://github.com/Anastasia-Labs/proof-tool/blob/b73a225fa0e1f717182709be02c7573edd87bcfa/docs/ownership-proof-system.md
+[quantum]: https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf#page=57
+
+## Who can access your key?
 
 **Browser** keeps the key and proof inside the extension. The public file
 server can see your IP address and the files requested. In desktop mode,
