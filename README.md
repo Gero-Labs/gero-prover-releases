@@ -1,50 +1,41 @@
-# Gero Prover downloads
+# GeroWallet ownership checks
 
-Gero Prover is an optional Windows app for checking wallet ownership with
-your CPU or NVIDIA GPU. **Browser** is the default in GeroWallet and
-requires no desktop app. [Why this matters](#why-this-matters)
-
-> **Unsigned beta · Use a new, empty test wallet only.** Windows can't
-> verify the publisher. When you approve a desktop proof, the app receives
-> the decrypted master private key and could spend the wallet's funds.
-> Never use an account from a funded wallet or enter your recovery phrase.
-
-## Windows x64
-
-First check **Settings → Security → Wallet ownership proof** in the
-official GeroWallet Chrome extension. If you can't select **Advanced**
-and **CPU** or **NVIDIA GPU**, installing this app won't enable them.
-
-**[Download Gero Prover for Windows x64 (.exe, 17 MB)][download]**
-
-Version 0.1.0 beta 1 · Unsigned · CPU and optional NVIDIA support
-
-[Setup and pairing](windows.md) · [Release notes and checksums][release]
-
-Setup downloads about 1.2 GB of public proof files when you install it.
-If Windows blocks the installer, leave its protections on and use
-**Browser**. You never need a terminal or a script.
-
-[download]: https://github.com/Gero-Labs/gero-prover-releases/releases/download/v0.1.0-beta.1/Gero-Prover-Setup-0.1.0-beta.1-Windows-x64-CPU-NVIDIA-UNSIGNED.exe
-[release]: https://github.com/Gero-Labs/gero-prover-releases/releases/tag/v0.1.0-beta.1
+**If the wallet shows Automatic and CPU only, you don't need Gero Prover.**
+Both options run in the browser. There is no desktop installer to open,
+code to pair, or Windows permission to grant.
 
 ## Check ownership in your browser
 
-If your GeroWallet build includes the beta, you can use **Browser** today.
-You don't need the desktop app, a pairing code, or your recovery phrase.
-
 1. Open **Settings → Security** and enable **Wallet ownership proof**.
-2. Choose **Check ownership**, then **Choose method** or **Continue**.
-3. Keep **Browser** selected. If you already chose CPU or NVIDIA, select
-   **Use browser** to return. This starts no download.
-4. Choose **Download public data** when you're ready. The first check needs
-   about 1.2 GB of public files. Later, select **Verify saved data**.
-5. Select **Generate proof** and authorize the check with your password
-   or PassKey in GeroWallet. Keep the wallet open until you see
-   **Proof verified**. Select **Done**.
+2. Select **Check ownership** and **Choose method**.
+3. Keep **Automatic** to use WebGPU when available. Your CPU handles the
+   rest of the proof and takes over if the GPU is unavailable. Choose
+   **CPU only** to leave the GPU free. In earlier versions, choose **Browser**.
+4. Select **Download public data**. The first check needs about 1.2 GB
+   of public proof files. GeroWallet verifies the files before asking for
+   authorization. On later checks, select **Verify saved data**.
+5. Select **Generate proof** and approve with your password or PassKey
+   in GeroWallet. Keep the wallet open until you see **Proof verified**,
+   then select **Done**.
 
-If you don't see this setting, your version doesn't offer the beta.
+If your version doesn't show this setting, installing an app won't add it.
 Creating, restoring, or backing up a wallet never requires Gero Prover.
+
+## How long does a proof take?
+
+| Choose | When to use it | Sample time |
+| --- | --- | ---: |
+| **Automatic** | Let your browser use WebGPU alongside the CPU when available. | About 1 min 20 s |
+| **CPU only** | Keep proof calculations off your graphics card. | About 1 min 22 s |
+
+We timed one check per mode in headless Chromium with a virtual PassKey,
+a Ryzen 7 9800X3D, an RTX 5090, and 64 GB of RAM. Timing starts at
+**Generate proof** and ends at **Proof verified**. The first download
+and file checks take extra time. Both methods took about the same time
+on this PC. Your results may vary.
+
+If WebGPU stops working during a check, the CPU can finish it. You'll see
+the processor used and the elapsed time in the wallet.
 
 ## Why this matters
 
@@ -85,18 +76,47 @@ clears the record.
 In [Midgard Labs' Reclaim flow][reclaim], each proof is tied to a specific
 payout address. After review, a separate safe wallet signs the claim
 transaction. GeroWallet uses a fresh local challenge for each check.
-Its proof has no payout address and can't authorize a recovery. This
-applies to Browser, CPU, and NVIDIA GPU.
+Its proof has no payout address and can't authorize a recovery.
 
 [reclaim]: https://github.com/Anastasia-Labs/proof-tool/blob/b73a225fa0e1f717182709be02c7573edd87bcfa/docs/reclaim-claim-flow.md
 
 ## Who can access your key?
 
-**Browser** keeps the key and proof inside the extension. The public file
-server can see your IP address and the files requested. In desktop mode,
-the paired app receives the decrypted master private key after you
-authorize a proof. An app with that key could spend your funds.
+In **Automatic** and **CPU only**, the master key stays in the extension.
+WebGPU processes sensitive intermediate values on your graphics card.
+Choose **CPU only** to keep those calculations off the GPU. The public
+file server can see your IP address and the files requested.
 
-Read the [Windows setup and safety guide](windows.md) for hardware,
-pairing, and removal details. See [project credits](credits.md) for the
-open-source work behind the proof.
+See the [project credits](credits.md) for the open-source work behind the proof.
+
+## Older desktop beta
+
+These files are for earlier test builds with an **Advanced** section.
+If your wallet shows **Automatic** and **CPU only**, skip this section.
+The [Windows guide](windows.md#troubleshooting-and-removal) explains how
+to remove the old app. Updating the wallet doesn't uninstall it or undo
+any previous access to a master key. Keep old test wallets empty.
+
+> **Unsigned beta · Use a new, empty test wallet only.** Windows can't
+> verify the publisher. When you approve a desktop proof, the app receives
+> the decrypted master private key and could spend the wallet's funds.
+> Never use an account from a funded wallet or enter your recovery phrase.
+
+### Windows x64
+
+First check **Settings → Security → Wallet ownership proof** in the
+official GeroWallet Chrome extension. If you can't select **Advanced**
+and **CPU** or **NVIDIA GPU**, installing this app won't enable them.
+
+**[Download Gero Prover for Windows x64 (.exe, 17 MB)][download]**
+
+Version 0.1.0 beta 1 · Unsigned · CPU and optional NVIDIA support
+
+[Setup and pairing](windows.md) · [Release notes and checksums][release]
+
+Setup downloads about 1.2 GB of public proof files when you install it.
+If Windows blocks the installer, leave its protections on and use
+**Browser**. You never need a terminal or a script.
+
+[download]: https://github.com/Gero-Labs/gero-prover-releases/releases/download/v0.1.0-beta.1/Gero-Prover-Setup-0.1.0-beta.1-Windows-x64-CPU-NVIDIA-UNSIGNED.exe
+[release]: https://github.com/Gero-Labs/gero-prover-releases/releases/tag/v0.1.0-beta.1

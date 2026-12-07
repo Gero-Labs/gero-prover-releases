@@ -1,9 +1,13 @@
-# Set up Gero Prover on Windows
+# Gero Prover for earlier Windows test builds
 
-Use this optional app to check wallet ownership with your CPU or NVIDIA
-GPU. The [browser method](README.md#check-ownership-in-your-browser)
-needs no app, pairing code, or Windows permissions.
-Read [why this matters](README.md#why-this-matters) before you install.
+**If GeroWallet shows Automatic and CPU only, skip this setup.** Follow
+the [browser instructions](README.md#check-ownership-in-your-browser).
+Both options work without Gero Prover. Installing this app won't add
+another proof method.
+
+These instructions apply to earlier builds with an **Advanced** section
+and a desktop pairing option. Read [why this matters](README.md#why-this-matters)
+before using the old beta.
 
 > **Unsigned beta · Use a new, empty test wallet only.** When you approve
 > a desktop proof, the app receives your decrypted master private key over
@@ -95,10 +99,15 @@ If a download stops, reopen setup and retry. If NVIDIA is unavailable,
 check your driver and the GPU option or choose **CPU**. You can always
 return to **Use browser**.
 
-To disconnect, choose **Forget pairing** in GeroWallet. To remove the app
-and its files, close running checks, reopen the same setup program, and
-choose **Remove**. To delete the browser's separate copy, choose
-**Remove saved data** under **Browser**.
+In older wallet builds, use **Forget pairing** to disconnect. Builds with
+**Automatic** and **CPU only** remove the old Cardano pairing on update.
+They don't use the desktop app. The separate Midnight helper is unaffected.
+
+To remove the old Cardano app and its files, close running checks, reopen
+its original setup program, and choose **Remove**. You can delete the
+browser's separate copy of the files with **Remove saved data** in the
+wallet. Removal can't undo previous access to a master key. Keep the test
+wallet empty.
 
 ## Third-party components
 
