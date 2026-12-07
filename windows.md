@@ -72,6 +72,20 @@ The installer never needs your recovery phrase, password, or PassKey.
 The extension verifies the result locally. Verification can't protect
 against a malicious app that copies a key.
 
+## If Gero Prover is unavailable
+
+If setup says **Installed** but pairing fails, check the extension first.
+In Chrome, open **Extensions → Manage extensions → GeroWallet → Details**.
+The ID at the end of the page address must match
+`bgpipimickeadkjlklgciifhnalhdjhe`. Unpacked previews often have a different
+ID. Reinstalling the app or requesting another code won't change that ID.
+Choose **Use browser** or switch to a compatible GeroWallet build.
+
+If the ID matches, use the same Windows account that installed Gero Prover.
+Select **Show pairing code** and copy it before switching windows. Paste
+it only in GeroWallet and approve the browser connection if prompted.
+Never share the code with support.
+
 ## Troubleshooting and removal
 
 If a download stops, reopen setup and retry. If NVIDIA is unavailable,
