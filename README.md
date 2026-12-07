@@ -1,61 +1,43 @@
 # GeroWallet ownership checks
 
-**If the wallet shows Automatic and CPU only, you don't need Gero Prover.**
-Both options run in the browser. There is no desktop installer to open,
-code to pair, or Windows permission to grant.
+**You don't need Gero Prover for the browser check.** GeroWallet generates
+and verifies the proof on your CPU. There's no desktop installer to open,
+code to pair, or processor to choose.
 
 > **Note:** This is a preview feature currently under active development.
 
 ## Check ownership in your browser
 
-Start in the GeroWallet extension after you've set up your wallet.
+Start in the GeroWallet extension after you've set up your wallet. These
+steps apply to the CPU-only browser version. If your extension asks you
+to choose a proof method, skip the check and look for an official update.
 
-1. Open **Settings → Security** and enable **Wallet ownership proof**.
-2. Select **Check ownership** and **Choose method**.
-3. Keep **Automatic** to use WebGPU when available. Your CPU handles the
-   rest of the proof and takes over if the GPU is unavailable. Choose
-   **CPU only** to leave the GPU free. In earlier versions, choose **Browser**.
-4. Select **Download public data**. The first check needs about 1.2 GB
-   of public proof files. GeroWallet verifies the files before asking for
-   authorization. On later checks, select **Verify saved data**.
-5. Select **Generate proof** and approve with your password or PassKey
-   in GeroWallet. Keep the wallet open until you see **Proof verified**,
-   then select **Done**.
+1. Select your account. Open **Settings → Security** and turn on
+   **Wallet ownership proof**.
+2. Select **Check ownership** or **Check again**, then **Continue**.
+3. Select **Download public data** to get about 1.2 GB of public proof
+   files. If you've already downloaded them, select **Verify saved data**
+   to check them offline. GeroWallet checks each file against a signed
+   list before asking for authorization.
+4. Follow the prompts in GeroWallet to **Generate proof**. Authorize the
+   check with your password or PassKey and complete any additional security
+   checks. Never enter your recovery phrase.
+5. Keep the wallet open until you see **Proof verified**, then select **Done**.
 
 If your version doesn't show this setting, installing an app won't add it.
 Creating, restoring, or backing up a wallet never requires Gero Prover.
 
 ## How long does a proof take?
 
-The wallet shows which processor it used and how long the check took.
+The check can take several minutes. On supported devices, GeroWallet
+splits the calculations across multiple CPU workers. The number of workers
+depends on the processor count and memory your browser reports and whether
+the workers can share memory. If they can't run in parallel, the check can
+continue on a single CPU worker. You can cancel without affecting your funds.
 
-| Choose | When to use it | Sample time |
-| --- | --- | ---: |
-| **Automatic** | Let your browser use WebGPU alongside the CPU when available. | About 21 s |
-| **CPU only** | Keep proof calculations off your graphics card. | About 1 min |
-
-We timed one check per mode in headless Chromium using a virtual PassKey
-with PRF enabled. The PC had a Ryzen 7 9800X3D, an RTX 5090, and 64 GB of
-RAM. Timing starts at **Generate proof** and ends at **Proof verified**.
-The initial download and file checks take extra time. Results vary by
-device and workload.
-
-If WebGPU stops working during a check, the CPU can finish it.
-
-<details>
-<summary>How the browser shares the work</summary>
-
-GeroWallet adjusts the number of CPU workers based on the processor count
-and memory your browser reports. Each available worker takes the next batch.
-GPU acceleration requires a compatible browser and graphics driver, at least
-eight logical processors, and 8 GB of reported memory.
-
-In **Automatic** mode, WebGPU can handle batches of elliptic curve
-calculations in both BLS12-381 groups (G1 and G2). This operation is called
-multi-scalar multiplication (MSM). WebGPU can also run seven polynomial
-transforms. The CPU verifies the proof in both modes.
-
-</details>
+The first download takes extra time. To free space, select **Remove saved
+data** on the public data screen. This leaves your wallet and backup intact.
+You'll need to download the public files again for your next check.
 
 ## Why this matters
 
@@ -102,18 +84,20 @@ Its proof has no payout address and can't authorize a recovery.
 
 ## Who can access your key?
 
-Your master key stays in the extension in both browser modes. In
-**Automatic** mode, your GPU and its driver can process sensitive data
-derived from your key. Choose **CPU only** to keep proof calculations off
-the GPU. The public file server can see your IP address and the files
-requested. This beta integration hasn't been independently audited.
+When you authorize a check, a temporary extension worker uses your decrypted
+master key. This version runs all proof calculations on the CPU and sends
+no proof inputs or intermediate values to the GPU. Use a device and browser
+you trust. This beta integration hasn't been independently audited.
+
+The public file server can see your IP address and the files requested.
+The download doesn't send your wallet keys or recovery phrase.
 
 See the [project credits](credits.md) for the open-source work behind the proof.
 
 ## Older desktop beta
 
-These files are for earlier test builds with an **Advanced** section.
-If your wallet shows **Automatic** and **CPU only**, skip this section.
+These files are only for earlier test builds with an **Advanced** section
+and a desktop pairing option. Skip this section for the browser check.
 The [Windows guide](windows.md#troubleshooting-and-removal) explains how
 to remove the old app. Updating the wallet doesn't uninstall it or undo
 any previous access to a master key. Keep old test wallets empty.

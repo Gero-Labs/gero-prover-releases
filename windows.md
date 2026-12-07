@@ -1,9 +1,8 @@
 # Gero Prover for earlier Windows test builds
 
-**If GeroWallet shows Automatic and CPU only, skip this setup.** Follow
-the [browser instructions](README.md#check-ownership-in-your-browser).
-Both options work without Gero Prover. Installing this app won't add
-another proof method.
+**Skip this setup for the CPU-only browser check.** Follow the
+[browser instructions](README.md#check-ownership-in-your-browser).
+Installing Gero Prover won't add another proof method.
 
 These instructions apply to earlier builds with an **Advanced** section
 and a desktop pairing option. Read [why this matters](README.md#why-this-matters)
@@ -99,9 +98,9 @@ If a download stops, reopen setup and retry. If NVIDIA is unavailable,
 check your driver and the GPU option or choose **CPU**. You can always
 return to **Use browser**.
 
-In older wallet builds, use **Forget pairing** to disconnect. Builds with
-**Automatic** and **CPU only** remove the old Cardano pairing on update.
-They don't use the desktop app. The separate Midnight helper is unaffected.
+In older wallet builds, use **Forget pairing** to disconnect. Updating to
+the CPU-only browser version removes the old Cardano pairing. The separate
+Midnight helper is unaffected.
 
 To remove the old Cardano app and its files, close running checks, reopen
 its original setup program, and choose **Remove**. You can delete the

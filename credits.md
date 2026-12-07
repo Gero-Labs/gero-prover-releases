@@ -6,8 +6,9 @@ proof circuit and public parameters from Midgard Labs' [proof-tool][proof]. Its
 [proof-zk-recovery][recovery] for the earlier proof system and Cardano
 integration.
 
-The browser check uses proof-tool's WebAssembly workers and GeroWallet's
-WebGPU implementation. Both browser modes run without a desktop app.
+The browser check uses proof-tool's WebAssembly workers to generate and
+verify the proof on your CPU. On supported devices, multiple workers run
+in parallel. The browser check needs no desktop app.
 
 The older desktop app uses Consensys gnark and gnark-crypto with proof-tool's
 circuit patches. Its CUDA support builds on the Midnight Foundation's
