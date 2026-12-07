@@ -4,7 +4,11 @@
 Both options run in the browser. There is no desktop installer to open,
 code to pair, or Windows permission to grant.
 
+> **Note:** This is a preview feature currently under active development.
+
 ## Check ownership in your browser
+
+Start in the GeroWallet extension after you've set up your wallet.
 
 1. Open **Settings → Security** and enable **Wallet ownership proof**.
 2. Select **Check ownership** and **Choose method**.
@@ -23,19 +27,35 @@ Creating, restoring, or backing up a wallet never requires Gero Prover.
 
 ## How long does a proof take?
 
+The wallet shows which processor it used and how long the check took.
+
 | Choose | When to use it | Sample time |
 | --- | --- | ---: |
-| **Automatic** | Let your browser use WebGPU alongside the CPU when available. | About 1 min 20 s |
-| **CPU only** | Keep proof calculations off your graphics card. | About 1 min 22 s |
+| **Automatic** | Let your browser use WebGPU alongside the CPU when available. | About 21 s |
+| **CPU only** | Keep proof calculations off your graphics card. | About 1 min |
 
-We timed one check per mode in headless Chromium with a virtual PassKey,
-a Ryzen 7 9800X3D, an RTX 5090, and 64 GB of RAM. Timing starts at
-**Generate proof** and ends at **Proof verified**. The first download
-and file checks take extra time. Both methods took about the same time
-on this PC. Your results may vary.
+We timed one check per mode in headless Chromium using a virtual PassKey
+with PRF enabled. The PC had a Ryzen 7 9800X3D, an RTX 5090, and 64 GB of
+RAM. Timing starts at **Generate proof** and ends at **Proof verified**.
+The initial download and file checks take extra time. Results vary by
+device and workload.
 
-If WebGPU stops working during a check, the CPU can finish it. You'll see
-the processor used and the elapsed time in the wallet.
+If WebGPU stops working during a check, the CPU can finish it.
+
+<details>
+<summary>How the browser shares the work</summary>
+
+GeroWallet adjusts the number of CPU workers based on the processor count
+and memory your browser reports. Each available worker takes the next batch.
+GPU acceleration requires a compatible browser and graphics driver, at least
+eight logical processors, and 8 GB of reported memory.
+
+In **Automatic** mode, WebGPU can handle batches of elliptic curve
+calculations in both BLS12-381 groups (G1 and G2). This operation is called
+multi-scalar multiplication (MSM). WebGPU can also run seven polynomial
+transforms. The CPU verifies the proof in both modes.
+
+</details>
 
 ## Why this matters
 
@@ -82,10 +102,11 @@ Its proof has no payout address and can't authorize a recovery.
 
 ## Who can access your key?
 
-In **Automatic** and **CPU only**, the master key stays in the extension.
-WebGPU processes sensitive intermediate values on your graphics card.
-Choose **CPU only** to keep those calculations off the GPU. The public
-file server can see your IP address and the files requested.
+Your master key stays in the extension in both browser modes. In
+**Automatic** mode, your GPU and its driver can process sensitive data
+derived from your key. Choose **CPU only** to keep proof calculations off
+the GPU. The public file server can see your IP address and the files
+requested. This beta integration hasn't been independently audited.
 
 See the [project credits](credits.md) for the open-source work behind the proof.
 
