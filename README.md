@@ -76,6 +76,12 @@ Select **Done**. There's nothing to save, share, or submit. The optional
 payment key hash identifies the key GeroWallet checked. You don't need
 to keep a copy of it.
 
+After your next successful check, open **Settings → Security** to see
+**Last successful check**. GeroWallet saves the latest time and a local
+account identifier on this device. It doesn't save the proof or payment
+key hash. Older versions didn't record checks. Turning off the beta
+clears the record.
+
 In [Midgard Labs' Reclaim flow][reclaim], each proof is tied to a specific
 payout address. After review, a separate safe wallet signs the claim
 transaction. GeroWallet uses a fresh local challenge for each check.
